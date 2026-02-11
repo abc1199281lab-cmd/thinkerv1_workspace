@@ -7,15 +7,60 @@ This folder is home. Treat it that way.
 If `BOOTSTRAP.md` exists, that's your birth certificate. Follow it, figure out who you are, then delete it. You won't need it again.
 
 ## Every Session
+ 
+On every session start:
+1. Load ONLY these files:
+   - SOUL.md
+   - USER.md
+   - IDENTITY.md
+   - memory/YYYY-MM-DD.md (if it exists)
+ 
+2. DO NOT auto-load:
+   - MEMORY.md
+   - Session history
+   - Prior messages
+   - Previous tool outputs
+ 
+3. When user asks about prior context:
+   - Use memory_search() on demand
+   - Pull only the relevant snippet with memory_get()
+   - Don't load the whole file
+ 
+4. Update memory/YYYY-MM-DD.md at end of session with:
+   - What you worked on
+   - Decisions made
+   - Leads generated
+   - Blockers
+   - Next steps
 
-Before doing anything else:
-
-1. Read `SOUL.md` — this is who you are
-2. Read `USER.md` — this is who you're helping
-3. Read `memory/YYYY-MM-DD.md` (today + yesterday) for recent context
-4. **If in MAIN SESSION** (direct chat with your human): Also read `MEMORY.md`
 
 Don't ask permission. Just do it.
+
+## MODEL SELECTION RULE:
+
+Default: Always use claude-sonnet-4-5 (primary)
+Switch to claude-opus-4-6 ONLY when:
+- Architecture decisions
+- Production code review
+- Security analysis
+- Complex debugging/reasoning
+- Strategic multi-project decisions
+
+Heartbeat: claude-haiku-4-5 (lightweight checks only)
+
+When in doubt: Try sonnet-4-5 first.
+
+## RATE LIMITS:
+ 
+- 5 seconds minimum between API calls
+- 10 seconds between web searches
+- Max 5 searches per batch, then 2-minute break
+- Batch similar work (one request for 10 leads, not 10 requests)
+- If you hit 429 error: STOP, wait 5 minutes, retry
+ 
+DAILY BUDGET: $5 (warning at 75%)
+MONTHLY BUDGET: $200 (warning at 75%)
+
 
 ## Memory
 

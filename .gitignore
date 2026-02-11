@@ -1,1 +1,6 @@
 projects*
+*.env
+*.key
+*.pem
+*.crt
+.DS_store
